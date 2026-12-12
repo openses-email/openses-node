@@ -1,6 +1,6 @@
 # openses-sdk
 
-TypeScript SDK for [OpenSES](https://openses.email), the open-source email platform on your own Amazon SES. Send email, manage contacts and sequences, answer the inbox and verify webhooks.
+TypeScript SDK for [OpenSES](https://openses.email), the open-source email platform on your own Amazon SES. Send email, manage contacts and automations, answer the inbox and verify webhooks.
 
 No dependencies. Works on Node 18 and later, and on any runtime with `fetch`.
 
@@ -46,7 +46,7 @@ Without `baseUrl` the SDK uses the `OPENSES_API_URL` environment variable, then 
 | `emails` | `send`, `list`, `get`, `cancel` |
 | `contacts` | `upsert`, `list`, `get`, `unsubscribe`, `delete` |
 | `templates` | `list`, `get`, `upsert` |
-| `sequences` | `list`, `upsert`, `enroll`, `stop` |
+| `automations` | `list`, `upsert`, `enroll`, `stop` |
 | `suppressions` | `list`, `add`, `remove` |
 | `threads` (inbox) | `list`, `get`, `reply`, `update` |
 | `webhooks` | `list`, `create`, `delete` |
@@ -61,9 +61,9 @@ await openses.emails.send(
   { idempotencyKey: "welcome-jane" }, // the same key never sends twice
 );
 
-// Add someone to a topic, then start a sequence for them
+// Add someone to a topic, then start an automation for them
 await openses.contacts.upsert({ email: "jane@example.com", name: "Jane", topics: ["Product news"] });
-await openses.sequences.enroll("seq_…", { email: "jane@example.com" });
+await openses.automations.enroll("seq_…", { email: "jane@example.com" });
 
 // Answer the newest unread conversation
 const { data } = await openses.threads.list({ unread: true, limit: 1 });

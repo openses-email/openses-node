@@ -77,7 +77,7 @@ test("every resource reaches the route the API serves", async () => {
       "POST /v1/contacts", "GET /v1/contacts/c1", "POST /v1/contacts/c1/unsubscribe",
       "GET /v1/domains", "GET /v1/topics?domain=acme.com",
       "GET /v1/templates", "GET /v1/templates/t1", "PUT /v1/templates",
-      "GET /v1/sequences", "PUT /v1/sequences", "POST /v1/sequences/s1/enroll", "POST /v1/sequences/s1/stop",
+      "GET /v1/automations", "PUT /v1/automations", "POST /v1/automations/s1/enroll", "POST /v1/automations/s1/stop",
       "GET /v1/suppressions?reason=bounce", "POST /v1/suppressions",
       "GET /v1/inboxes", "GET /v1/threads?unread=true", "GET /v1/threads/th1", "POST /v1/threads/th1/reply", "PATCH /v1/threads/th1",
       "GET /v1/webhooks", "POST /v1/webhooks", "DELETE /v1/webhooks/wh1",
