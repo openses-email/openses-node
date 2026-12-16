@@ -1,6 +1,6 @@
 {
   "name": "openses-sdk",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "TypeScript SDK for OpenSES: send email, manage contacts and automations, answer the inbox and verify webhooks on your own Amazon SES.",
   "type": "module",
   "main": "./dist/index.js",

@@ -48,7 +48,7 @@ Without `baseUrl` the SDK uses the `OPENSES_API_URL` environment variable, then 
 | `templates` | `list`, `get`, `upsert` |
 | `automations` | `list`, `upsert`, `enroll`, `stop` |
 | `suppressions` | `list`, `add`, `remove` |
-| `threads` (inbox) | `list`, `get`, `reply`, `update` |
+| `threads` (inbox) | `list`, `get`, `reply`, `saveDraft`, `discardDraft`, `update` |
 | `webhooks` | `list`, `create`, `delete` |
 | `domains`, `topics`, `inboxes` | `list` |
 
@@ -68,6 +68,8 @@ await openses.automations.enroll("seq_…", { email: "jane@example.com" });
 // Answer the newest unread conversation
 const { data } = await openses.threads.list({ unread: true, limit: 1 });
 if (data[0]) await openses.threads.reply(data[0].id, { text: "Thanks, we are on it." });
+// Or keep it as a draft for a person to review and send from the dashboard:
+if (data[0]) await openses.threads.saveDraft(data[0].id, { text: "Thanks, we are on it." });
 ```
 
 ## Errors

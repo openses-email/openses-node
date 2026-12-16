@@ -118,7 +118,9 @@ export interface ThreadMessage {
   attachments: { index: number; filename: string; size: number; content_type: string; url: string | null }[];
   email_id: string | null; delivery: { status: string; detail: unknown } | null;
 }
-export interface ThreadDetail extends Thread { messages: ThreadMessage[] }
+/** A reply kept without sending. `by` is who wrote it: "ai" (through the API or an agent) or "user" (a person in the dashboard). */
+export interface ThreadDraft { text: string; html?: string | null; by: "ai" | "user"; updated_at: string }
+export interface ThreadDetail extends Thread { draft: ThreadDraft | null; messages: ThreadMessage[] }
 export interface ListThreads { domain?: string; inbox?: string; q?: string; unread?: boolean; archived?: boolean; limit?: number; offset?: number }
 export type WebhookEvent =
   | "email.sent" | "email.delivered" | "email.bounced" | "email.complained" | "email.rejected" | "email.delayed" | "email.failed"
@@ -245,6 +247,12 @@ export class OpenSES {
     get: (id: string) => this.request<ThreadDetail>("GET", `/threads/${encodeURIComponent(id)}`),
     /** Sends a real email to the other party, from the inbox's address. */
     reply: (id: string, message: { text: string; html?: string }) => this.request<ThreadDetail>("POST", `/threads/${encodeURIComponent(id)}/reply`, { body: message }),
+    /**
+     * Keeps a reply in the conversation without sending it, for a person to review and send from the
+     * dashboard. A thread has one draft; a draft a person wrote is not overwritten unless `replace` is set.
+     */
+    saveDraft: (id: string, draft: { text: string; html?: string; replace?: boolean }) => this.request<{ draft: ThreadDraft | null }>("PUT", `/threads/${encodeURIComponent(id)}/draft`, { body: draft }),
+    discardDraft: (id: string) => this.request<void>("DELETE", `/threads/${encodeURIComponent(id)}/draft`),
     update: (id: string, patch: { unread?: boolean; archived?: boolean; label?: string | null }) => this.request<Thread>("PATCH", `/threads/${encodeURIComponent(id)}`, { body: patch }),
   };
 

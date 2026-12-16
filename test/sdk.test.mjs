@@ -70,7 +70,7 @@ test("every resource reaches the route the API serves", async () => {
     await o.sequences.enroll("s1", { email: "a@example.com" }); await o.sequences.stop("s1", { contact_id: "c1" });
     await o.suppressions.list({ reason: "bounce" }); await o.suppressions.add("a@example.com", "asked");
     await o.inboxes.list(); await o.threads.list({ unread: true }); await o.threads.get("th1");
-    await o.threads.reply("th1", { text: "Thanks" }); await o.threads.update("th1", { archived: true });
+    await o.threads.reply("th1", { text: "Thanks" }); await o.threads.saveDraft("th1", { text: "Hi" }); await o.threads.discardDraft("th1"); await o.threads.update("th1", { archived: true });
     await o.webhooks.list(); await o.webhooks.create({ url: "https://example.com/hook", events: ["email.delivered"] }); await o.webhooks.delete("wh1");
     assert.deepEqual(a.seen.map((r) => `${r.method} ${r.url}`), [
       "GET /v1/emails/em_1", "POST /v1/emails/em_1/cancel",
@@ -79,7 +79,7 @@ test("every resource reaches the route the API serves", async () => {
       "GET /v1/templates", "GET /v1/templates/t1", "PUT /v1/templates",
       "GET /v1/automations", "PUT /v1/automations", "POST /v1/automations/s1/enroll", "POST /v1/automations/s1/stop",
       "GET /v1/suppressions?reason=bounce", "POST /v1/suppressions",
-      "GET /v1/inboxes", "GET /v1/threads?unread=true", "GET /v1/threads/th1", "POST /v1/threads/th1/reply", "PATCH /v1/threads/th1",
+      "GET /v1/inboxes", "GET /v1/threads?unread=true", "GET /v1/threads/th1", "POST /v1/threads/th1/reply", "PUT /v1/threads/th1/draft", "DELETE /v1/threads/th1/draft", "PATCH /v1/threads/th1",
       "GET /v1/webhooks", "POST /v1/webhooks", "DELETE /v1/webhooks/wh1",
     ]);
     assert.deepEqual(a.seen[15].body, { email: "a@example.com", note: "asked" });
